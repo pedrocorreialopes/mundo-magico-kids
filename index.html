@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mundo Mágico Kids - Jogos, histórias, vídeos e diversão para crianças!">
+    <meta property="og:title" content="Mundo Mágico Kids">
+    <meta property="og:description" content="Um mundo cheio de cores, jogos e alegria para crianças!">
+    <meta property="og:type" content="website">
+    <title>🌈 Mundo Mágico Kids - Diversão Garantida! 🎪</title>
+    
+    <style>
+        /* ============================================
+           IMPORTAÇÃO DE FONTES DIVERTIDAS
+        ============================================ */
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Chewy&family=Bubblegum+Sans&display=swap');
+        
+        /* ============================================
+           RESET E VARIÁVEIS GLOBAIS
+        ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Cores Vibrantes do Mundo Mágico */
+            --cor-rosa-chiclete: #FF6B9D;
+            --cor-azul-ceu: #4ECDC4;
+            --cor-amarelo-sol: #FFE66D;
+            --cor-roxo-magico: #A8DADC;
+            --cor-laranja-feliz: #FF9F1C;
+            --cor-verde-floresta: #06FFA5;
+            --cor-vermelho-morango: #FF5E5B;
+            --cor-azul-marinho: #00296B;
+            --cor-branco-nuvem: #FFFFFF;
+            --cor-texto-escuro: #2D3142;
+            
+            /* Sombras Mágicas */
+            --sombra-suave: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --sombra-card: 0 10px 40px rgba(255, 107, 157, 0.3);
+            --sombra-botao: 0 6px 20px rgba(78, 205, 196, 0.4);
+            
+            /* Espaçamentos */
+            --espaco-xs: 0.5rem;
+            --espaco-sm: 1rem;
+            --espaco-md: 2rem;
+            --espaco-lg: 3rem;
+            --espaco-xl: 4rem;
+        }
+        
+        /* ============================================
+           ESTILOS GLOBAIS
+        ============================================ */
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradienteAnimado 15s ease infinite;
+            color: var(--cor-texto-escuro);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        @keyframes gradienteAnimado {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Estrelas Flutuantes de Fundo */
+        .estrelas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .estrela {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            animation: brilhar 3s ease-in-out infinite;
+        }
+        
+        @keyframes brilhar {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        
+        /* ============================================
+           CABEÇALHO MÁGICO
+        ============================================ */
+        .cabecalho {
+            background: linear-gradient(135deg, var(--cor-rosa-chiclete), var(--cor-laranja-feliz));
+            padding: var(--espaco-md) var(--espaco-sm);
+            text-align: center;
+            box-shadow: var(--sombra-suave);
+            position: relative;
+            z-index: 100;
+            animation: deslizarBaixo 0.8s ease-out;
+        }
+        
+        @keyframes deslizarBaixo {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .logo {
+            font-family: 'Chewy', cursive;
+            font-size: clamp(2rem, 5vw, 4rem);
+            color: var(--cor-branco-nuvem);
+            text-shadow: 4px 4px 0 var(--cor-azul-marinho),
+                         8px 8px 20px rgba(0, 0, 0, 0.3);
+            margin-bottom: var(--espaco-sm);
+            animation: pular 2s ease-in-out infinite;
+            display: inline-block;
+        }
+        
+        @keyframes pular {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        
+        .subtitulo {
+            font-family: 'Bubblegum Sans', cursive;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: var(--cor-amarelo-sol);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* ============================================
+           NAVEGAÇÃO
+        ============================================ */
+        .navegacao {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: var(--espaco-sm);
+            display: flex;
+            justify-content: center;
+            gap: var(--espaco-sm);
+            flex-wrap: wrap;
+            box-shadow: var(--sombra-suave);
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+        
+        .btn-nav {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            padding: var(--espaco-xs) var(--espaco-md);
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--cor-azul-ceu), var(--cor-verde-floresta));
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--sombra-botao);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-nav::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-nav:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-nav:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(78, 205, 196, 0.6);
+        }
+        
+        .btn-nav:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+        
+        /* ============================================
+           CONTAINER PRINCIPAL
+        ============================================ */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--espaco-md);
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* ============================================
+           SEÇÕES
+        ============================================ */
+        .secao {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: var(--espaco-lg);
+            margin-bottom: var(--espaco-lg);
+            box-shadow: var(--sombra-card);
+            animation: aparecer 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .secao::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 230, 109, 0.1) 0%, transparent 70%);
+            animation: girar 20s linear infinite;
+        }
+        
+        @keyframes girar {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .titulo-secao {
+            font-family: 'Chewy', cursive;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            color: var(--cor-rosa-chiclete);
+            text-align: center;
+            margin-bottom: var(--espaco-md);
+            text-shadow: 3px 3px 0 var(--cor-amarelo-sol),
+                         6px 6px 10px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* ============================================
+           GRID DE CARDS
+        ============================================ */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--espaco-md);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border-radius: 20px;
+            padding: var(--espaco-md);
+            box-shadow: var(--sombra-card);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid transparent;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--cor-rosa-chiclete), var(--cor-azul-ceu));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+        
+        .card:hover::before {
+            opacity: 0.1;
+        }
+        
+        .card:hover {
+            transform: translateY(-15px) rotate(2deg);
+            box-shadow: 0 20px 60px rgba(255, 107, 157, 0.4);
+            border-color: var(--cor-rosa-chiclete);
+        }
+        
+        .icone-card {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: var(--espaco-sm);
+            animation: balanco 3s ease-in-out infinite;
+        }
+        
+        @keyframes balanco {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+        
+        .titulo-card {
+            font-family: 'Bubblegum Sans', cursive;
+            font-size: 1.5rem;
+            color: var(--cor-azul-marinho);
+            text-align: center;
+            margin-bottom: var(--espaco-sm);
+        }
+        
+        .descricao-card {
+            font-size: 1rem;
+            color: var(--cor-texto-escuro);
+            text-align: center;
+            line-height: 1.6;
+        }
+        
+        /* ============================================
+           BOTÕES MÁGICOS
+        ============================================ */
+        .btn-magico {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: var(--espaco-sm) var(--espaco-lg);
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--cor-laranja-feliz), var(--cor-vermelho-morango));
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--sombra-botao);
+            display: block;
+            margin: var(--espaco-md) auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-magico::after {
+            content: '✨';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 2rem;
+            transition: transform 0.5s ease;
+        }
+        
+        .btn-magico:hover::after {
+            transform: translate(-50%, -50%) scale(3);
+            opacity: 0;
+        }
+        
+        .btn-magico:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 159, 28, 0.6);
+        }
+        
+        /* ============================================
+           JOGO DA MEMÓRIA
+        ============================================ */
+        .jogo-memoria {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--espaco-sm);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .carta-memoria {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--cor-roxo-magico), var(--cor-azul-ceu));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: all 0.6s ease;
+            transform-style: preserve-3d;
+            position: relative;
+            box-shadow: var(--sombra-card);
+        }
+        
+        .carta-memoria:hover {
+            transform: scale(1.05);
+        }
+        
+        .carta-memoria.virada {
+            transform: rotateY(180deg);
+        }
+        
+        .carta-frente,
+        .carta-verso {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+        }
+        
+        .carta-frente {
+            background: linear-gradient(135deg, var(--cor-rosa-chiclete), var(--cor-laranja-feliz));
+        }
+        
+        .carta-verso {
+            background: white;
+            transform: rotateY(180deg);
+        }
+        
+        /* ============================================
+           QUEBRA-CABEÇA SLIDER
+        ============================================ */
+        .quebra-cabeca {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            max-width: 400px;
+            margin: 0 auto;
+            background: var(--cor-azul-marinho);
+            padding: 10px;
+            border-radius: 15px;
+        }
+        
+        .peca-puzzle {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--cor-amarelo-sol), var(--cor-laranja-feliz));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Chewy', cursive;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--sombra-card);
+        }
+        
+        .peca-puzzle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(255, 230, 109, 0.6);
+        }
+        
+        .peca-puzzle.vazio {
+            background: transparent;
+            box-shadow: none;
+        }
+        
+        /* ============================================
+           GALERIA DE IMAGENS
+        ============================================ */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--espaco-sm);
+        }
+        
+        .item-galeria {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+            box-shadow: var(--sombra-card);
+            transition: all 0.4s ease;
+        }
+        
+        .item-galeria:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.5);
+            z-index: 10;
+        }
+        
+        .imagem-galeria {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        
+        .item-galeria:hover .imagem-galeria {
+            transform: scale(1.1);
+        }
+        
+        /* ============================================
+           PIADAS
+        ============================================ */
+        .caixa-piada {
+            background: linear-gradient(135deg, var(--cor-amarelo-sol), var(--cor-laranja-feliz));
+            padding: var(--espaco-lg);
+            border-radius: 20px;
+            box-shadow: var(--sombra-card);
+            text-align: center;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .texto-piada {
+            font-family: 'Bubblegum Sans', cursive;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--cor-azul-marinho);
+            margin-bottom: var(--espaco-md);
+            line-height: 1.6;
+        }
+        
+        /* ============================================
+           VÍDEOS
+        ============================================ */
+        .container-video {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: var(--sombra-card);
+            margin-bottom: var(--espaco-md);
+        }
+        
+        .container-video iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 20px;
+        }
+        
+        /* ============================================
+           HISTÓRIAS
+        ============================================ */
+        .container-historia {
+            background: linear-gradient(135deg, #fff5f7, #fff0f5);
+            padding: var(--espaco-lg);
+            border-radius: 20px;
+            box-shadow: var(--sombra-card);
+            border-left: 8px solid var(--cor-rosa-chiclete);
+        }
+        
+        .titulo-historia {
+            font-family: 'Chewy', cursive;
+            font-size: 2rem;
+            color: var(--cor-rosa-chiclete);
+            margin-bottom: var(--espaco-md);
+        }
+        
+        .texto-historia {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--cor-texto-escuro);
+            margin-bottom: var(--espaco-sm);
+        }
+        
+        /* ============================================
+           FOOTER
+        ============================================ */
+        .rodape {
+            background: linear-gradient(135deg, var(--cor-azul-marinho), #1a1d3a);
+            color: white;
+            text-align: center;
+            padding: var(--espaco-lg);
+            margin-top: var(--espaco-xl);
+            position: relative;
+            z-index: 100;
+        }
+        
+        .rodape p {
+            font-size: 1.1rem;
+            margin-bottom: var(--espaco-sm);
+        }
+        
+        .rodape .emojis {
+            font-size: 2rem;
+            animation: pulsar 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulsar {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        /* ============================================
+           MODAL
+        ============================================ */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal.ativo {
+            display: flex;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .conteudo-modal {
+            background: white;
+            border-radius: 30px;
+            padding: var(--espaco-lg);
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            position: relative;
+            animation: deslizarModal 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        @keyframes deslizarModal {
+            from {
+                transform: scale(0.8) translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .btn-fechar {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--cor-vermelho-morango);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--sombra-botao);
+        }
+        
+        .btn-fechar:hover {
+            transform: rotate(90deg) scale(1.2);
+            background: var(--cor-rosa-chiclete);
+        }
+        
+        /* ============================================
+           RESPONSIVIDADE
+        ============================================ */
+        @media (max-width: 768px) {
+            .jogo-memoria {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .navegacao {
+                gap: var(--espaco-xs);
+            }
+            
+            .btn-nav {
+                font-size: 0.85rem;
+                padding: var(--espaco-xs) var(--espaco-sm);
+            }
+            
+            .galeria {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .jogo-memoria {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .quebra-cabeca {
+                max-width: 300px;
+            }
+            
+            .peca-puzzle {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* ============================================
+           ANIMAÇÕES EXTRAS
+        ============================================ */
+        @keyframes flutuar {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        .flutuante {
+            animation: flutuar 3s ease-in-out infinite;
+        }
+        
+        /* ============================================
+           UTILITÁRIOS
+        ============================================ */
+        .escondido {
+            display: none !important;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-1 { margin-bottom: var(--espaco-sm); }
+        .mb-2 { margin-bottom: var(--espaco-md); }
+        .mb-3 { margin-bottom: var(--espaco-lg); }
+        
+        /* ============================================
+           LOADING
+        ============================================ */
+        .loading {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top: 5px solid var(--cor-rosa-chiclete);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Estrelas de Fundo -->
+    <div class="estrelas" id="estrelas"></div>
+    
+    <!-- Cabeçalho -->
+    <header class="cabecalho">
+        <h1 class="logo">🌈 Mundo Mágico Kids 🎪</h1>
+        <p class="subtitulo">Onde a diversão nunca acaba! ✨</p>
+    </header>
+    
+    <!-- Navegação -->
+    <nav class="navegacao">
+        <button class="btn-nav" onclick="scrollParaSecao('jogos')">🎮 Jogos</button>
+        <button class="btn-nav" onclick="scrollParaSecao('videos')">📺 Vídeos</button>
+        <button class="btn-nav" onclick="scrollParaSecao('galeria')">🖼️ Galeria</button>
+        <button class="btn-nav" onclick="scrollParaSecao('piadas')">😂 Piadas</button>
+        <button class="btn-nav" onclick="scrollParaSecao('historias')">📚 Histórias</button>
+    </nav>
+    
+    <!-- Container Principal -->
+    <main class="container">
+        <!-- Seção de Boas-Vindas -->
+        <section class="secao" style="animation-delay: 0.1s;">
+            <h2 class="titulo-secao">Bem-vindo ao Mundo Mágico! 🎉</h2>
+            <div class="grid-cards">
+                <div class="card">
+                    <div class="icone-card">🎨</div>
+                    <h3 class="titulo-card">Cores & Diversão</h3>
+                    <p class="descricao-card">Descubra um mundo cheio de cores vibrantes e alegria!</p>
+                </div>
+                <div class="card">
+                    <div class="icone-card">🎭</div>
+                    <h3 class="titulo-card">Brincadeiras</h3>
+                    <p class="descricao-card">Jogos interativos para você se divertir muito!</p>
+                </div>
+                <div class="card">
+                    <div class="icone-card">🌟</div>
+                    <h3 class="titulo-card">Aprenda Brincando</h3>
+                    <p class="descricao-card">Aprenda coisas novas de forma divertida!</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção de Jogos -->
+        <section class="secao" id="jogos" style="animation-delay: 0.2s;">
+            <h2 class="titulo-secao">🎮 Jogos Divertidos</h2>
+            
+            <!-- Jogo da Memória -->
+            <div class="mb-3">
+                <h3 class="text-center mb-2" style="font-family: 'Bubblegum Sans', cursive; font-size: 2rem; color: var(--cor-azul-ceu);">🧠 Jogo da Memória</h3>
+                <div class="jogo-memoria" id="jogoMemoria"></div>
+                <button class="btn-magico" onclick="reiniciarJogoMemoria()">🔄 Novo Jogo</button>
+                <p class="text-center" style="font-size: 1.3rem; margin-top: 1rem;">
+                    Movimentos: <span id="movimentos" style="color: var(--cor-rosa-chiclete); font-weight: 700;">0</span> | 
+                    Pares: <span id="pares" style="color: var(--cor-verde-floresta); font-weight: 700;">0</span>/8
+                </p>
+            </div>
+            
+            <!-- Quebra-Cabeça Numérico -->
+            <div class="mb-3">
+                <h3 class="text-center mb-2" style="font-family: 'Bubblegum Sans', cursive; font-size: 2rem; color: var(--cor-laranja-feliz);">🧩 Quebra-Cabeça Numérico</h3>
+                <div class="quebra-cabeca" id="quebraCabeca"></div>
+                <button class="btn-magico" onclick="embaralharPuzzle()">🔀 Embaralhar</button>
+                <p class="text-center" style="font-size: 1.3rem; margin-top: 1rem;">
+                    Movimentos: <span id="movimentosPuzzle" style="color: var(--cor-roxo-magico); font-weight: 700;">0</span>
+                </p>
+            </div>
+            
+            <!-- Adivinhe o Número -->
+            <div class="mb-3">
+                <h3 class="text-center mb-2" style="font-family: 'Bubblegum Sans', cursive; font-size: 2rem; color: var(--cor-verde-floresta);">🔢 Adivinhe o Número!</h3>
+                <div class="caixa-piada">
+                    <p class="texto-piada" id="dicaNumero">Estou pensando em um número de 1 a 100! 🤔</p>
+                    <div style="display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap;">
+                        <input type="number" id="palpiteNumero" min="1" max="100" placeholder="Seu palpite" 
+                               style="font-size: 1.5rem; padding: 1rem; border-radius: 15px; border: 3px solid var(--cor-azul-ceu); text-align: center; width: 150px;">
+                        <button class="btn-magico" onclick="verificarPalpite()" style="margin: 0;">Tentar!</button>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 1.2rem;">Tentativas: <span id="tentativas" style="font-weight: 700;">0</span></p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção de Vídeos -->
+        <section class="secao" id="videos" style="animation-delay: 0.3s;">
+            <h2 class="titulo-secao">📺 Vídeos Legais</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div>
+                    <h3 class="text-center mb-1" style="color: var(--cor-rosa-chiclete);">🎵 Música Divertida</h3>
+                    <div class="container-video">
+                        <iframe src="https://www.youtube.com/embed/kffacxfA7G4" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-center mb-1" style="color: var(--cor-azul-ceu);">🐶 Animais Fofos</h3>
+                    <div class="container-video">
+                        <iframe src="https://www.youtube.com/embed/vlUR09yRHZU" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-center mb-1" style="color: var(--cor-verde-floresta);">🎨 Desenho Animado</h3>
+                    <div class="container-video">
+                        <iframe src="https://www.youtube.com/embed/DHxVuVUXB50" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção de Galeria -->
+        <section class="secao" id="galeria" style="animation-delay: 0.4s;">
+            <h2 class="titulo-secao">🖼️ Galeria de Imagens Mágicas</h2>
+            <div class="galeria">
+                <div class="item-galeria" onclick="abrirModal('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=500')">
+                    <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=500" alt="Arco-íris colorido" class="imagem-galeria">
+                </div>
+                <div class="item-galeria" onclick="abrirModal('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500')">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500" alt="Balões coloridos" class="imagem-galeria">
+                </div>
+                <div class="item-galeria" onclick="abrirModal('https://images.unsplash.com/photo-1529778873920-4da4926a72c2?w=500')">
+                    <img src="https://images.unsplash.com/photo-1529778873920-4da4926a72c2?w=500" alt="Gatinho fofo" class="imagem-galeria">
+                </div>
+                <div class="item-galeria" onclick="abrirModal('https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=500')">
+                    <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=500" alt="Cachorrinho feliz" class="imagem-galeria">
+                </div>
+                <div class="item-galeria" onclick="abrirModal('https://images.unsplash.com/photo-1555169062-013468b47731?w=500')">
+                    <img src="https://images.unsplash.com/photo-1555169062-013468b47731?w=500" alt="Flores coloridas" class="imagem-galeria">
+                </div>
+                <div class="item-galeria" onclick="abrirModal('https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=500')">
+                    <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=500" alt="Borboleta linda" class="imagem-galeria">
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção de Piadas -->
+        <section class="secao" id="piadas" style="animation-delay: 0.5s;">
+            <h2 class="titulo-secao">😂 Piadas Engraçadas</h2>
+            <div class="caixa-piada">
+                <p class="texto-piada" id="textopiada">Clique no botão para rir muito! 😄</p>
+                <button class="btn-magico" onclick="mostrarPiada()">🎭 Nova Piada</button>
+            </div>
+        </section>
+        
+        <!-- Seção de Histórias -->
+        <section class="secao" id="historias" style="animation-delay: 0.6s;">
+            <h2 class="titulo-secao">📚 Histórias Mágicas</h2>
+            <div class="container-historia">
+                <h3 class="titulo-historia">🦄 A Aventura do Unicórnio Arco-Íris</h3>
+                <p class="texto-historia">
+                    Era uma vez, em um reino muito distante, um unicórnio chamado Luna que tinha uma crina brilhante 
+                    com todas as cores do arco-íris! ✨
+                </p>
+                <p class="texto-historia">
+                    Luna adorava fazer amigos e espalhar alegria por onde passava. Um dia, ela descobriu que sua 
+                    crina mágica podia criar pontes de arco-íris para ajudar outros animais! 🌈
+                </p>
+                <p class="texto-historia">
+                    Sempre que alguém estava triste, Luna aparecia com sua crina brilhante e fazia um arco-íris 
+                    aparecer no céu, trazendo sorrisos para todos! 😊
+                </p>
+                <button class="btn-magico" onclick="mostrarHistoria()">📖 Próxima História</button>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Modal para Imagens -->
+    <div class="modal" id="modal">
+        <div class="conteudo-modal">
+            <button class="btn-fechar" onclick="fecharModal()">×</button>
+            <img id="imagemModal" src="" alt="Imagem ampliada" style="max-width: 100%; border-radius: 20px;">
+        </div>
+    </div>
+    
+    <!-- Rodapé -->
+    <footer class="rodape">
+        <p class="emojis">🌟 ✨ 🎨 🎭 🎪 ✨ 🌟</p>
+        <p>Mundo Mágico Kids - Onde a imaginação não tem limites!</p>
+        <p>Feito com muito ❤️ e 🌈 para crianças felizes!</p>
+        <p style="font-size: 0.9rem; margin-top: 1rem; opacity: 0.8;">© 2026 - Todos os direitos reservados</p>
+    </footer>
+    
+    <script>
+        // ============================================
+        // INICIALIZAÇÃO
+        // ============================================
+        
+        // Criar estrelas de fundo
+        function criarEstrelas() {
+            const container = document.getElementById('estrelas');
+            for (let i = 0; i < 100; i++) {
+                const estrela = document.createElement('div');
+                estrela.className = 'estrela';
+                estrela.style.left = Math.random() * 100 + '%';
+                estrela.style.top = Math.random() * 100 + '%';
+                estrela.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(estrela);
+            }
+        }
+        
+        // Scroll suave para seções
+        function scrollParaSecao(id) {
+            const elemento = document.getElementById(id);
+            elemento.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        // ============================================
+        // JOGO DA MEMÓRIA
+        // ============================================
+        
+        const emojisMemoria = ['🦄', '🌈', '🎨', '🎭', '🎪', '🎡', '🎢', '🎠'];
+        let cartasViradas = [];
+        let paresEncontrados = 0;
+        let movimentos = 0;
+        let podeMover = true;
+        
+        function criarJogoMemoria() {
+            const container = document.getElementById('jogoMemoria');
+            container.innerHTML = '';
+            
+            // Duplicar e embaralhar emojis
+            const cartas = [...emojisMemoria, ...emojisMemoria]
+                .sort(() => Math.random() - 0.5);
+            
+            cartas.forEach((emoji, index) => {
+                const carta = document.createElement('div');
+                carta.className = 'carta-memoria';
+                carta.dataset.index = index;
+                carta.dataset.emoji = emoji;
+                
+                carta.innerHTML = `
+                    <div class="carta-frente">❓</div>
+                    <div class="carta-verso">${emoji}</div>
+                `;
+                
+                carta.addEventListener('click', () => virarCarta(carta));
+                container.appendChild(carta);
+            });
+        }
+        
+        function virarCarta(carta) {
+            if (!podeMover || carta.classList.contains('virada') || cartasViradas.length >= 2) {
+                return;
+            }
+            
+            carta.classList.add('virada');
+            cartasViradas.push(carta);
+            
+            if (cartasViradas.length === 2) {
+                movimentos++;
+                document.getElementById('movimentos').textContent = movimentos;
+                podeMover = false;
+                
+                setTimeout(verificarPar, 1000);
+            }
+        }
+        
+        function verificarPar() {
+            const [carta1, carta2] = cartasViradas;
+            
+            if (carta1.dataset.emoji === carta2.dataset.emoji) {
+                paresEncontrados++;
+                document.getElementById('pares').textContent = paresEncontrados;
+                
+                if (paresEncontrados === 8) {
+                    setTimeout(() => {
+                        alert('🎉 Parabéns! Você encontrou todos os pares! 🎉\nMovimentos: ' + movimentos);
+                    }, 500);
+                }
+            } else {
+                carta1.classList.remove('virada');
+                carta2.classList.remove('virada');
+            }
+            
+            cartasViradas = [];
+            podeMover = true;
+        }
+        
+        function reiniciarJogoMemoria() {
+            cartasViradas = [];
+            paresEncontrados = 0;
+            movimentos = 0;
+            podeMover = true;
+            document.getElementById('movimentos').textContent = '0';
+            document.getElementById('pares').textContent = '0';
+            criarJogoMemoria();
+        }
+        
+        // ============================================
+        // QUEBRA-CABEÇA NUMÉRICO
+        // ============================================
+        
+        let pecasPuzzle = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+        let movimentosPuzzle = 0;
+        
+        function criarQuebraCabeca() {
+            const container = document.getElementById('quebraCabeca');
+            container.innerHTML = '';
+            
+            pecasPuzzle.forEach((numero, index) => {
+                const peca = document.createElement('div');
+                peca.className = 'peca-puzzle';
+                peca.dataset.index = index;
+                
+                if (numero === 0) {
+                    peca.classList.add('vazio');
+                    peca.textContent = '';
+                } else {
+                    peca.textContent = numero;
+                    peca.addEventListener('click', () => moverPeca(index));
+                }
+                
+                container.appendChild(peca);
+            });
+        }
+        
+        function moverPeca(index) {
+            const vazioIndex = pecasPuzzle.indexOf(0);
+            const podeMoverhorizontal = Math.abs(index - vazioIndex) === 1 && Math.floor(index / 3) === Math.floor(vazioIndex / 3);
+            const podeMoverVertical = Math.abs(index - vazioIndex) === 3;
+            
+            if (podeMoverhorizontal || podeMoverVertical) {
+                [pecasPuzzle[index], pecasPuzzle[vazioIndex]] = [pecasPuzzle[vazioIndex], pecasPuzzle[index]];
+                movimentosPuzzle++;
+                document.getElementById('movimentosPuzzle').textContent = movimentosPuzzle;
+                criarQuebraCabeca();
+                
+                if (verificarVitoriaPuzzle()) {
+                    setTimeout(() => {
+                        alert('🎊 Incrível! Você completou o quebra-cabeça! 🎊\nMovimentos: ' + movimentosPuzzle);
+                    }, 300);
+                }
+            }
+        }
+        
+        function verificarVitoriaPuzzle() {
+            return pecasPuzzle.every((num, index) => num === index || (num === 0 && index === 8));
+        }
+        
+        function embaralharPuzzle() {
+            for (let i = 0; i < 100; i++) {
+                const vazioIndex = pecasPuzzle.indexOf(0);
+                const movimentospossiveis = [];
+                
+                if (vazioIndex % 3 > 0) movimentospossiveis.push(vazioIndex - 1);
+                if (vazioIndex % 3 < 2) movimentospossiveis.push(vazioIndex + 1);
+                if (vazioIndex >= 3) movimentospossiveis.push(vazioIndex - 3);
+                if (vazioIndex < 6) movimentospossiveis.push(vazioIndex + 3);
+                
+                const randomMove = movimentospossiveis[Math.floor(Math.random() * movimentospossiveis.length)];
+                [pecasPuzzle[vazioIndex], pecasPuzzle[randomMove]] = [pecasPuzzle[randomMove], pecasPuzzle[vazioIndex]];
+            }
+            
+            movimentosPuzzle = 0;
+            document.getElementById('movimentosPuzzle').textContent = '0';
+            criarQuebraCabeca();
+        }
+        
+        // ============================================
+        // ADIVINHE O NÚMERO
+        // ============================================
+        
+        let numeroSecreto = Math.floor(Math.random() * 100) + 1;
+        let tentativasNumero = 0;
+        
+        function verificarPalpite() {
+            const palpite = parseInt(document.getElementById('palpiteNumero').value);
+            const dica = document.getElementById('dicaNumero');
+            
+            if (!palpite || palpite < 1 || palpite > 100) {
+                dica.textContent = '❌ Digite um número entre 1 e 100!';
+                return;
+            }
+            
+            tentativasNumero++;
+            document.getElementById('tentativas').textContent = tentativasNumero;
+            
+            if (palpite === numeroSecreto) {
+                dica.textContent = `🎉 ACERTOU! O número era ${numeroSecreto}! 🎉`;
+                dica.style.fontSize = '2rem';
+                setTimeout(() => {
+                    numeroSecreto = Math.floor(Math.random() * 100) + 1;
+                    tentativasNumero = 0;
+                    document.getElementById('tentativas').textContent = '0';
+                    document.getElementById('palpiteNumero').value = '';
+                    dica.textContent = 'Estou pensando em um número de 1 a 100! 🤔';
+                    dica.style.fontSize = 'clamp(1.2rem, 3vw, 1.8rem)';
+                }, 3000);
+            } else if (palpite < numeroSecreto) {
+                dica.textContent = `📈 Muito baixo! Tente um número MAIOR!`;
+            } else {
+                dica.textContent = `📉 Muito alto! Tente um número MENOR!`;
+            }
+        }
+        
+        // Permitir Enter para enviar palpite
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('palpiteNumero').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') verificarPalpite();
+            });
+        });
+        
+        // ============================================
+        // PIADAS
+        // ============================================
+        
+        const piadas = [
+            "Por que o livro de matemática ficou triste? 📚\nPorque tinha muitos problemas! 😂",
+            "O que o zero disse para o oito? 🔢\nQue cinto maneiro! 😄",
+            "Por que a galinha atravessou a rua? 🐔\nPara chegar do outro lado! 🤣",
+            "O que é que cai em pé e corre deitado? ☔\nA chuva! 💧",
+            "Por que o elefante não usa computador? 🐘\nPorque tem medo do mouse! 🖱️",
+            "O que o pato disse para a pata? 🦆\nVem Quá! 😆",
+            "Qual é o doce preferido do átomo? ⚛️\nNucleotídeos! 🍬",
+            "O que a zebra disse para a mosca? 🦓\nVocê está na minha lista negra! 🪰",
+            "Por que o computador foi ao médico? 💻\nPorque estava com vírus! 🦠",
+            "Qual é o cúmulo do egoísmo? 🤔\nComer bolo no seu aniversário! 🎂"
+        ];
+        
+        function mostrarPiada() {
+            const piadaAleatoria = piadas[Math.floor(Math.random() * piadas.length)];
+            document.getElementById('textopiada').textContent = piadaAleatoria;
+        }
+        
+        // ============================================
+        // HISTÓRIAS
+        // ============================================
+        
+        const historias = [
+            {
+                titulo: "🦄 A Aventura do Unicórnio Arco-Íris",
+                conteudo: [
+                    "Era uma vez, em um reino muito distante, um unicórnio chamado Luna que tinha uma crina brilhante com todas as cores do arco-íris! ✨",
+                    "Luna adorava fazer amigos e espalhar alegria por onde passava. Um dia, ela descobriu que sua crina mágica podia criar pontes de arco-íris para ajudar outros animais! 🌈",
+                    "Sempre que alguém estava triste, Luna aparecia com sua crina brilhante e fazia um arco-íris aparecer no céu, trazendo sorrisos para todos! 😊"
+                ]
+            },
+            {
+                titulo: "🐉 O Dragão que Amava Pipoca",
+                conteudo: [
+                    "Num castelo no topo da montanha, vivia um dragão chamado Pipoquinho que, em vez de cuspir fogo, cuspia... pipoca! 🍿",
+                    "Todas as crianças do reino adoravam visitá-lo para ganhar pipoca quentinha e deliciosa! 😋",
+                    "Pipoquinho descobriu que sua diferença era seu maior presente, e hoje é o dragão mais querido de todo o reino! 💚"
+                ]
+            },
+            {
+                titulo: "🌟 A Estrela que Tinha Medo do Escuro",
+                conteudo: [
+                    "Lá no céu, havia uma estrelinha chamada Brilhante que tinha medo do escuro! Durante o dia, ela ficava escondida. ⭐",
+                    "Mas a Lua sábia lhe ensinou que as estrelas são mais bonitas justamente porque brilham na escuridão! 🌙",
+                    "Desde então, Brilhante se tornou a estrela mais radiante do céu, mostrando que todos temos nosso momento de brilhar! ✨"
+                ]
+            },
+            {
+                titulo: "🦊 A Raposa e o Segredo da Floresta",
+                conteudo: [
+                    "Nina era uma raposinha curiosa que adorava explorar a floresta mágica onde morava. 🌳",
+                    "Um dia, ela descobriu que cada árvore guardava um segredo especial: histórias dos animais que viviam ali! 📖",
+                    "Nina aprendeu que ouvir as histórias dos outros nos torna mais sábios e gentis! 🧡"
+                ]
+            }
+        ];
+        
+        let historiaAtual = 0;
+        
+        function mostrarHistoria() {
+            historiaAtual = (historiaAtual + 1) % historias.length;
+            const historia = historias[historiaAtual];
+            
+            const container = document.querySelector('.container-historia');
+            container.innerHTML = `
+                <h3 class="titulo-historia">${historia.titulo}</h3>
+                ${historia.conteudo.map(paragrafo => `<p class="texto-historia">${paragrafo}</p>`).join('')}
+                <button class="btn-magico" onclick="mostrarHistoria()">📖 Próxima História</button>
+            `;
+        }
+        
+        // ============================================
+        // MODAL
+        // ============================================
+        
+        function abrirModal(src) {
+            const modal = document.getElementById('modal');
+            const img = document.getElementById('imagemModal');
+            img.src = src;
+            modal.classList.add('ativo');
+        }
+        
+        function fecharModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.remove('ativo');
+        }
+        
+        // Fechar modal ao clicar fora
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') {
+                fecharModal();
+            }
+        });
+        
+        // ============================================
+        // INICIAR TUDO
+        // ============================================
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            criarEstrelas();
+            criarJogoMemoria();
+            criarQuebraCabeca();
+        });
+    </script>
+</body>
+</html>
